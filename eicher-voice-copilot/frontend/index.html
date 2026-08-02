@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Eicher AI Voice Assistant</title>
+    <link rel="stylesheet" href="./style.css?v=20260602-response-pipeline" />
+  </head>
+  <body>
+    <main class="app-shell">
+      <header class="app-header">
+        <div>
+          <h1>Eicher AI Voice Assistant</h1>
+          <p>Automotive voice assistant dashboard</p>
+        </div>
+        <div id="statusBadge" class="status-badge">Ready for next question</div>
+      </header>
+
+      <section class="dashboard-grid">
+        <section class="voice-stage panel" aria-label="Voice assistant controls">
+          <div class="state-strip">
+            <span>idle</span>
+            <span>listening</span>
+            <span>processing</span>
+            <span>speaking</span>
+          </div>
+
+          <button id="micOrb" class="mic-orb" type="button" aria-label="Voice assistant state">
+            <span class="mic-icon"></span>
+          </button>
+
+          <p id="conversationHint" class="state-copy">Ready for next question</p>
+          <div class="voice-level" aria-label="Microphone level">
+            <span id="levelBar"></span>
+          </div>
+
+          <div class="toolbar">
+            <button id="startConversation" type="button">Start Voice Assistant</button>
+            <button id="stopConversation" type="button" disabled>Stop Voice Assistant</button>
+          </div>
+        </section>
+
+        <section class="insight-column">
+          <article class="panel response-panel">
+            <h2>Driver Question</h2>
+            <p id="latestDriverQuestion" class="display-text">No question yet.</p>
+          </article>
+
+          <article class="panel response-panel">
+            <h2>Assistant Response</h2>
+            <p id="latestAssistantResponse" class="display-text">
+              Namaste. Main Eicher vehicle, service aur manual related sawaalon mein madad kar sakta hoon.
+            </p>
+          </article>
+
+          <article class="panel audio-panel">
+            <div>
+              <h2>Audio Reply</h2>
+              <p id="audioReplyStatus">No audio reply yet.</p>
+            </div>
+            <button id="playAssistantVoice" class="secondary" type="button" hidden>
+              Play Assistant Voice
+            </button>
+            <audio id="voiceAnswer" controls hidden></audio>
+          </article>
+        </section>
+
+        <aside class="panel telemetry-panel" aria-label="Assistant telemetry">
+          <h2>Assistant Telemetry</h2>
+          <dl class="status-list">
+            <div>
+              <dt>Guardrail Status</dt>
+              <dd id="guardrailStatus">UNCLEAR</dd>
+            </div>
+            <div>
+              <dt>Intent</dt>
+              <dd id="eicherIntent">UNCLEAR</dd>
+            </div>
+            <div>
+              <dt>Model Used</dt>
+              <dd id="modelUsed">-</dd>
+            </div>
+            <div>
+              <dt>Audio URL</dt>
+              <dd id="audioUrlDisplay">-</dd>
+            </div>
+            <div>
+              <dt>Total Latency</dt>
+              <dd id="totalLatency">No request yet</dd>
+            </div>
+            <div>
+              <dt>Backend</dt>
+              <dd id="backendStatus">Checking...</dd>
+            </div>
+            <div>
+              <dt>Model Loaded</dt>
+              <dd id="modelLoaded">Unknown</dd>
+            </div>
+            <div>
+              <dt>RAG Ready</dt>
+              <dd id="ragReady">Unknown</dd>
+            </div>
+          </dl>
+        </aside>
+      </section>
+
+      <section class="details-grid">
+        <article class="panel">
+          <h2>Conversation Log</h2>
+          <div id="transcriptLog" class="transcript-log"></div>
+        </article>
+
+        <article class="panel">
+          <h2>Retrieved Sources</h2>
+          <div id="manualSources" class="source-list">
+            <p class="empty-state">No sources retrieved yet.</p>
+          </div>
+        </article>
+      </section>
+
+      <section class="demo-panel panel" aria-label="Presentation demo controls">
+        <div class="demo-header">
+          <div>
+            <h2>Sample Demo Buttons</h2>
+            <p>Samples call the assistant test endpoint and play the returned voice.</p>
+          </div>
+          <button id="clearTranscript" class="secondary" type="button">Reset Dashboard</button>
+        </div>
+
+        <div class="sample-list">
+          <button type="button" class="sample-question" data-query="DEF warning ka matlab kya hai?">DEF warning</button>
+          <button type="button" class="sample-question" data-query="Gaadi garam ho rahi hai">Engine overheating</button>
+          <button type="button" class="sample-question" data-query="Battery light aa rahi hai">Battery warning</button>
+          <button type="button" class="sample-question" data-query="Brake pressure warning aa rahi hai">Brake pressure</button>
+          <button type="button" class="sample-question" data-query="Pickup nahi le rahi">Low pickup</button>
+          <button type="button" class="sample-question" data-query="Engine oil kab change karna hai">Engine oil</button>
+          <button type="button" class="sample-question" data-query="Tyre pressure kitna hona chahiye">Tyre pressure</button>
+          <button type="button" class="sample-question" data-query="Service kab karani hai">Service interval</button>
+          <button type="button" class="sample-question" data-query="Fuel filter warning aa rahi hai">Fuel filter</button>
+          <button type="button" class="sample-question" data-query="Who won IPL?">IPL rejection</button>
+        </div>
+
+        <div class="test-query-form">
+          <input
+            id="testQuestionInput"
+            type="text"
+            placeholder="Type test question"
+            autocomplete="off"
+          />
+          <button id="askAssistant" type="button">Ask Assistant</button>
+          <button id="muteVoiceReply" class="secondary" type="button">Mute Voice Reply</button>
+        </div>
+      </section>
+    </main>
+
+    <script src="./app.js?v=20260602-response-pipeline"></script>
+  </body>
+</html>

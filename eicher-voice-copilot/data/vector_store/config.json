@@ -1,0 +1,7 @@
+{
+  "embedding_model": "BAAI/bge-m3",
+  "chunk_words": 650,
+  "chunk_overlap_words": 80,
+  "index_file": "manuals.faiss",
+  "metadata_file": "metadata.json"
+}
